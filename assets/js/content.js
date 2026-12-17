@@ -85,9 +85,9 @@ function valuesPanel(values, valueCount) {
     ${paragraph(values.subtitle)}`;
 }
 
-/** One pill per brand: a link when the brand has a URL, otherwise "Coming soon". */
+/** One pill per brand: a link when the brand is live with a URL, otherwise "Coming soon". */
 function brandButton(brand) {
-  const url = safeUrl(brand.url);
+  const url = brand.link;
   const color = esc(brand.color);
   if (url) {
     return `<a class="bl mag" href="${esc(url)}" target="_blank" rel="noopener" style="--c:${color}"><i></i>${esc(brand.name)}<span>Visit</span></a>`;
@@ -99,9 +99,10 @@ function brandsPanel(brandsSection, brands, closing = {}) {
   const count = brands.length;
   const names = brands.map((b) => b.name);
   const body = brandsSection.body ? fillTemplate(brandsSection.body, count, names) : '';
+  const secondaryUrl = safeUrl(closing.secondaryUrl);
   const secondary =
-    closing.secondaryLabel && closing.secondaryUrl
-      ? `<a class="sec mag" href="${esc(safeUrl(closing.secondaryUrl))}" target="_blank" rel="noopener">${esc(closing.secondaryLabel)}</a>`
+    closing.secondaryLabel && secondaryUrl
+      ? `<a class="sec mag" href="${esc(secondaryUrl)}" target="_blank" rel="noopener">${esc(closing.secondaryLabel)}</a>`
       : '';
   return `
     ${kicker(brandsSection.kicker)}

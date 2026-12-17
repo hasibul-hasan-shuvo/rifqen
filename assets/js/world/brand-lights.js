@@ -4,7 +4,7 @@
  * The color and shape of each light come from site.json. Clicking a light
  * opens the brand's website (when it has one).
  */
-import { isHexColor, safeUrl, smoothstep } from '../lib/helpers.js';
+import { isHexColor, smoothstep } from '../lib/helpers.js';
 import { GOLD } from './colors.js';
 import { createGlow } from './textures.js';
 
@@ -75,7 +75,7 @@ export function createBrandLights(scene, { layout, isSmall }) {
       size: place.scale,
       name: brand.name,
       category: brand.category,
-      url: safeUrl(brand.url),
+      url: brand.link,
     };
   });
 

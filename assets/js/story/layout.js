@@ -7,6 +7,8 @@
  * pacing feels the same whether there are 2 or 6 values.
  */
 
+import { safeUrl } from '../lib/helpers.js';
+
 export const MAX_VALUES = 6; // two values share one arch, three arches max
 export const GATE_SPACING = 5.5; // distance between arches along the z axis
 export const FIRST_GATE_Z = -3;
@@ -16,7 +18,11 @@ const BASE_SCROLL_VH = 1400;
 const EXTRA_BEATS_PER_GATE = 1.3;
 
 export function computeLayout(data) {
-  const brands = data.brands.items.filter((brand) => brand.visible !== false);
+  // Visible brands only. `link` is the website to open: set only when the
+  // brand is live and has a valid URL, so a URL can be prepared before launch.
+  const brands = data.brands.items
+    .filter((brand) => brand.visible !== false)
+    .map((brand) => ({ ...brand, link: brand.status === 'coming-soon' ? '' : safeUrl(brand.url) }));
   const values = data.values.items.slice(0, MAX_VALUES);
   const gateCount = Math.max(1, Math.ceil(values.length / 2));
 

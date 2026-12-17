@@ -48,8 +48,8 @@ What adapts automatically:
 - **Brands**: 1 to 8. Add, remove, reorder or hide them; the lights, labels,
   buttons, chapter rail and headings ("Four brands, four worlds") follow.
   Each brand has a name, category, description, color, light shape, link and
-  status. With a link, its light and button open the brand's website; without
-  one they say "Coming soon".
+  status. When the status is "live" and a link is set, its light and button
+  open the brand's website; otherwise they say "Coming soon".
 - **Values**: 1 to 6. Two values share one arch, so 5 or 6 values add a third
   arch and the scroll gets a little longer.
 - **Headings** can use `{Count}`, `{count}`, `{brands}`, `{worlds}`,
