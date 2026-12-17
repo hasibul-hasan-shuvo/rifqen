@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "site": {
+    "title": "Rifqen",
+    "description": "Rifqen builds products that bring real value to people and seek Allah's pleasure. Where good business meets good deeds."
+  },
+  "hero": {
+    "kicker": "Rifqen",
+    "title": "Where good business meets *good deeds*",
+    "lede": "Products that bring real value to people and seek Allah's pleasure.",
+    "scrollHint": "Scroll to begin the journey"
+  },
+  "name": {
+    "kicker": "The name",
+    "title": "Rifqen comes from *rifq,* gentleness",
+    "body": "It is how we want to treat every person we serve: honestly, kindly and with care for this life and the next.",
+    "quote": "Allah is **Gentle** and loves gentleness in all matters.",
+    "source": "Prophet Muhammad ﷺ, Sahih al-Bukhari 6927"
+  },
+  "intention": {
+    "title": "Every good thing begins with an intention",
+    "quote": "Actions are judged by their intentions.",
+    "source": "Prophet Muhammad ﷺ, Sahih al-Bukhari 1"
+  },
+  "vision": {
+    "kicker": "Our vision",
+    "title": "Value for people, directed towards Allah",
+    "statement": "To create products that bring real value to people and seek Allah's pleasure.",
+    "outward": {
+      "label": "Value for people",
+      "title": "Outward, to people",
+      "body": "Like roots spreading through the soil, every product must reach someone and serve them well."
+    },
+    "upward": {
+      "label": "Towards Allah",
+      "title": "Upward, to Allah",
+      "body": "Like light rising, the intention behind it seeks His pleasure, not profit alone."
+    }
+  },
+  "mission": {
+    "kicker": "Our mission",
+    "title": "Honest products for real needs",
+    "body": "We build halal products in fragrance, fashion and finance. Each one grows only if it answers three questions.",
+    "questions": [
+      {
+        "label": "Who will it help?",
+        "title": "Who will it help?",
+        "body": "A real person with a real need, never a trend."
+      },
+      {
+        "label": "What will improve?",
+        "title": "What will improve for them?",
+        "body": "Comfort, clarity or confidence they can feel."
+      },
+      {
+        "label": "Does it please Allah?",
+        "title": "How do we serve in a way that pleases Allah?",
+        "body": "Halal, fair, honest, with nothing hidden."
+      }
+    ]
+  },
+  "values": {
+    "kicker": "Our values",
+    "title": "{Count} pillars hold up everything we build",
+    "subtitle": "Walk through them.",
+    "items": [
+      { "name": "Ihsan", "meaning": "Excellence", "description": "Do every job beautifully, as if Allah is watching." },
+      { "name": "Amanah", "meaning": "Trust", "description": "Every customer and every taka is a trust." },
+      { "name": "Adl", "meaning": "Fairness", "description": "Fair prices, fair pay, clear terms." },
+      { "name": "Rifq", "meaning": "Gentleness", "description": "Kind service that makes life easier." }
+    ]
+  },
+  "brands": {
+    "kicker": "Our brands",
+    "title": "{Count} {brands}, {count} {worlds}",
+    "body": "{Count} {lights} waiting beyond the arches: {list}. Each opens into its own world.",
+    "items": [
+      {
+        "id": "aromus-signature",
+        "name": "Aromus Signature",
+        "category": "Perfume",
+        "description": "Signature fragrances to be worn with grace, honestly made.",
+        "color": "#F2C94C",
+        "shape": "octahedron",
+        "url": "",
+        "status": "coming-soon",
+        "visible": true
+      },
+      {
+        "id": "muslinari",
+        "name": "Muslinari",
+        "category": "Three-piece and saree",
+        "description": "Modest, elegant three-pieces and sarees inspired by Bengal muslin.",
+        "color": "#FFFFFF",
+        "shape": "torus",
+        "url": "",
+        "status": "coming-soon",
+        "visible": true
+      },
+      {
+        "id": "rizq-lens",
+        "name": "Rizq Lens",
+        "category": "Money manager",
+        "description": "See your money clearly: income, spending and savings in one calm view.",
+        "color": "#22C55E",
+        "shape": "sphere",
+        "url": "",
+        "status": "coming-soon",
+        "visible": true
+      },
+      {
+        "id": "rizq-path",
+        "name": "Rizq Path",
+        "category": "Financial roadmap",
+        "description": "A step-by-step roadmap from debt-free to saving, investing halal and giving.",
+        "color": "#F2C94C",
+        "shape": "cone",
+        "url": "",
+        "status": "coming-soon",
+        "visible": true
+      }
+    ]
+  },
+  "closing": {
+    "primaryLabel": "Replay from the start",
+    "secondaryLabel": "",
+    "secondaryUrl": ""
+  }
+}

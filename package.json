@@ -1,0 +1,14 @@
+{
+  "name": "rifqen-site",
+  "private": true,
+  "description": "Rifqen company website: a scroll-driven 3D story. Content lives in data/site.json.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "check": "node scripts/check-site-json.mjs",
+    "format": "prettier --write \"assets/**/*.{js,css}\" index.html \"data/*.json\" scripts"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.0"
+  }
+}
