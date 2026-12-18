@@ -850,3 +850,54 @@ a.bl:hover {
     font-size: 15px;
   }
 }
+
+/* ---------- Values as a list when there is no 3D ---------- */
+.vlist {
+  display: none;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  gap: 10px;
+  text-align: left;
+}
+.nogl .vlist {
+  display: grid;
+}
+.vlist i {
+  color: var(--gold);
+}
+.vlist span {
+  display: block;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+/* ---------- Closing card on small screens: never taller than the screen ---------- */
+@media (max-width: 760px) {
+  .panel.end {
+    max-height: calc(100svh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .panel.end.card {
+    pointer-events: auto;
+  }
+  .end .blinks {
+    margin-top: 14px;
+  }
+  /* With many brands, hide the "Coming soon" note to keep the pills short. */
+  .end .blinks:has(> :nth-child(5)) .bl.soon span {
+    display: none;
+  }
+  .end .blinks:has(> :nth-child(5)) .bl {
+    min-height: 34px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  #p-end p {
+    display: none;
+  }
+}

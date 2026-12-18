@@ -85,9 +85,13 @@ export function createBrandLights(scene, { layout, isSmall }) {
   scene.add(ahead);
 
   function update(state, { time }) {
+    const count = lights.length;
+    // Lights appear one after another. The stagger shrinks as brands are added,
+    // so the last light is always fully shown when state.brands reaches 1.
+    const stagger = count > 1 ? 0.4 / (count - 1) : 0;
     lights.forEach((light, i) => {
-      // Lights appear one after another.
-      const shown = smoothstep(0.2 + i * 0.12, 0.7 + i * 0.1, state.brands);
+      const startAt = 0.2 + i * stagger;
+      const shown = smoothstep(startAt, startAt + 0.4, state.brands);
       light.group.scale.setScalar(Math.max(0.001, shown) * light.size);
       light.group.position.y = light.baseY - Math.cos(time * 1.3 + i) * 0.09; // gentle bob
       light.mesh.rotation.set(time * 0.6 + i, time * 0.8, 0);

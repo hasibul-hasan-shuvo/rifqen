@@ -101,7 +101,12 @@ async function start() {
   const state = createStoryState({ isSmall, gateCount: layout.gateCount });
   const motion = createMotion();
 
-  const world = createWorld({ canvas: document.getElementById('gl'), data, layout, motion, isSmall, reducedMotion });
+  let world = null;
+  try {
+    world = createWorld({ canvas: document.getElementById('gl'), data, layout, motion, isSmall, reducedMotion });
+  } catch (error) {
+    console.error('3D scene failed, showing text only:', error);
+  }
   if (world) {
     let pageVisible = true;
     document.addEventListener('visibilitychange', () => {
@@ -120,4 +125,8 @@ async function start() {
   playIntro(state, scroll);
 }
 
-start();
+start().catch((error) => {
+  // Last safety net: never leave visitors on the loading screen.
+  console.error(error);
+  showStaticPage();
+});

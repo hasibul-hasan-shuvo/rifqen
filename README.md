@@ -32,7 +32,9 @@ assets/js/
   world/brand-lights.js    brands: one light per brand, click to open its site
   world/labels.js          HTML labels that follow 3D objects
   world/textures.js        marble, star pattern and glow textures drawn in code
-scripts/check-site-json.mjs  checks site.json before every deploy
+scripts/site-contract.mjs    the rules site.json must follow (shared with the admin panel)
+scripts/check-site-json.mjs  checks a site.json file (used by CI)
+scripts/write-public-json.mjs writes the public copy (no hidden brands, no unpublished links)
 previews/                  earlier design rounds, kept for reference
 brand/                     logo files
 ```
@@ -69,8 +71,8 @@ with Prettier (`npm install` first).
 ## One-time GitHub Pages setup
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-2. Push to `main`. `.github/workflows/deploy.yml` checks the content and
-   deploys. The address is shown in the workflow run.
+2. Push to `main`. `.github/workflows/deploy.yml` checks the content, writes
+   the public copy of `site.json` and deploys. `check.yml` runs on every PR. The address is shown in the workflow run.
 3. Optional: **Settings → Pages → Custom domain** (for example `rifqen.com`).
 
 Note: GitHub Pages on a **private** repo needs a paid GitHub plan (Pro, Team or

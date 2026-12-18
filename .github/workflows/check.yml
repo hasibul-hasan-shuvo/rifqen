@@ -1,0 +1,33 @@
+name: Check
+
+# Runs on every pull request: content contract, JavaScript syntax and formatting.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # v6 or newer is needed: this repo uses SHA-256 Git objects.
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Content matches the contract
+        run: node scripts/check-site-json.mjs data/site.json --public
+
+      - name: JavaScript parses
+        run: |
+          for file in $(find assets/js scripts -name '*.js' -o -name '*.mjs'); do
+            node --check --input-type=module < "$file" || { echo "Syntax error in $file"; exit 1; }
+          done
+
+      - name: Code is formatted (Prettier)
+        run: npx --yes prettier@3 --check "assets/**/*.{js,css}" index.html "data/*.json" scripts

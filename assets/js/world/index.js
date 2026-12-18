@@ -62,11 +62,21 @@ export function createWorld({ canvas, data, layout, motion, isSmall, reducedMoti
   // ----- Bloom (desktop only, it is heavy on phones) -----
   let composer = null;
   let bloom = null;
-  if (!isSmall && THREE.EffectComposer && THREE.UnrealBloomPass) {
-    composer = new THREE.EffectComposer(renderer);
-    composer.addPass(new THREE.RenderPass(scene, camera));
-    bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 0.8);
-    composer.addPass(bloom);
+  // Every bloom file must have loaded; if one is missing we simply render without bloom.
+  const bloomReady = ['EffectComposer', 'RenderPass', 'ShaderPass', 'CopyShader', 'UnrealBloomPass'].every(
+    (name) => THREE[name],
+  );
+  if (!isSmall && bloomReady) {
+    try {
+      composer = new THREE.EffectComposer(renderer);
+      composer.addPass(new THREE.RenderPass(scene, camera));
+      bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 0.8);
+      composer.addPass(bloom);
+    } catch (error) {
+      console.warn('Bloom is off:', error);
+      composer = null;
+      bloom = null;
+    }
   }
 
   function resize() {
@@ -107,8 +117,9 @@ export function createWorld({ canvas, data, layout, motion, isSmall, reducedMoti
     if (event.target.closest && event.target.closest('a,button')) return;
     const light = currentState && brandLights.pick(event.clientX, event.clientY, camera, currentState);
     if (!light || !light.url) return;
-    const opened = window.open(light.url, '_blank', 'noopener');
-    if (!opened) location.href = light.url;
+    // A real link click: opens one new tab, safely (noopener), and keeps this page.
+    const link = Object.assign(document.createElement('a'), { href: light.url, target: '_blank', rel: 'noopener' });
+    link.click();
   });
 
   // ----- Frame -----

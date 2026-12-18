@@ -78,11 +78,20 @@ function missionPanel(mission) {
     <ol class="qs">${questions}</ol>`;
 }
 
-function valuesPanel(values, valueCount) {
+function valuesPanel(values, shownValues) {
+  // In 3D the values stand beside the arches. This list is shown only when
+  // there is no 3D (class .nogl on <html>), so the values are never missing.
+  const list = shownValues
+    .map(
+      (v) =>
+        `<li><b>${esc(v.name)}</b> <i>${esc(v.meaning)}</i>${v.description ? `<span>${esc(v.description)}</span>` : ''}</li>`,
+    )
+    .join('');
   return `
     ${kicker(values.kicker)}
-    <h2>${md(fillTemplate(values.title, valueCount))}</h2>
-    ${paragraph(values.subtitle)}`;
+    <h2>${md(fillTemplate(values.title, shownValues.length))}</h2>
+    ${paragraph(values.subtitle)}
+    <ul class="vlist">${list}</ul>`;
 }
 
 /** One pill per brand: a link when the brand is live with a URL, otherwise "Coming soon". */
@@ -132,7 +141,7 @@ export function renderPanels(data, layout) {
   fill('p-seed', intentionPanel(data.intention));
   fill('p-vision', visionPanel(data.vision));
   fill('p-qs', missionPanel(data.mission));
-  fill('p-values', valuesPanel(data.values, layout.values.length));
+  fill('p-values', valuesPanel(data.values, layout.values));
   fill('p-end', brandsPanel(data.brands, layout.brands, data.closing));
 }
 

@@ -130,7 +130,7 @@
           "maxItems": 8,
           "items": {
             "type": "object",
-            "required": ["id", "name", "category", "color", "shape"],
+            "required": ["id", "name", "category", "color", "shape", "status", "visible"],
             "properties": {
               "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Stable slug, e.g. rizq-lens" },
               "name": { "$ref": "#/$defs/short" },
@@ -142,10 +142,16 @@
               },
               "url": {
                 "type": "string",
-                "description": "Optional link; when set, the brand's label becomes clickable"
+                "description": "Website link. It opens only when status is live; otherwise it is removed from the public copy"
               },
-              "status": { "enum": ["live", "coming-soon"] },
-              "visible": { "type": "boolean", "default": true, "description": "Hide a brand without deleting it" }
+              "status": {
+                "enum": ["live", "coming-soon"],
+                "description": "live = the link opens; coming-soon = shows Coming soon"
+              },
+              "visible": {
+                "type": "boolean",
+                "description": "false hides the brand; hidden brands are removed from the public copy"
+              }
             },
             "additionalProperties": false
           }

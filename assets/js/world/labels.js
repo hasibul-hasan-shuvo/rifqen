@@ -18,7 +18,8 @@ const wordLabel = (small, big) => `<small>${esc(small)}</small>${esc(big)}`;
 
 function brandLabel(light) {
   if (light.url) {
-    return `<a href="${esc(light.url)}" target="_blank" rel="noopener"><small>${esc(light.category)}</small>${esc(light.name)}<em>Visit site</em></a>`;
+    // tabindex -1: keyboard users get the same link as a button in the closing card.
+    return `<a href="${esc(light.url)}" target="_blank" rel="noopener" tabindex="-1"><small>${esc(light.category)}</small>${esc(light.name)}<em>Visit site</em></a>`;
   }
   return `<small>${esc(light.category)}</small>${esc(light.name)}<em class="soon">Coming soon</em>`;
 }
@@ -80,7 +81,7 @@ export function createLabels({ data, layout, sprout, gates, brandLights, isSmall
       showFrom: 0.5,
       fadeOut: null,
       place: 'below',
-      hidden: isSmall, // on phones the brand buttons in the card are enough
+      hidden: isSmall || brandLights.lights.length > 5, // on phones or with many brands the buttons in the card are enough
     })),
   ].map((word) => {
     const el = addLabel(container, 'wl', word.html);
@@ -127,6 +128,7 @@ export function createLabels({ data, layout, sprout, gates, brandLights, isSmall
       const fade = word.fadeOut ? 1 - smoothstep(word.fadeOut[0], word.fadeOut[1], state.time) : 1;
       const opacity = smoothstep(word.showFrom, 1, state[word.stateKey]) * fade * (point.z < 1 ? 1 : 0);
       word.el.style.opacity = opacity.toFixed(3);
+      word.el.style.visibility = opacity > 0.01 ? 'visible' : 'hidden'; // no clicks on invisible links
       if (opacity <= 0) continue;
 
       const screen = toScreen(point);

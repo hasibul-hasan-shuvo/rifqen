@@ -22,7 +22,7 @@ export function computeLayout(data) {
   // brand is live and has a valid URL, so a URL can be prepared before launch.
   const brands = data.brands.items
     .filter((brand) => brand.visible !== false)
-    .map((brand) => ({ ...brand, link: brand.status === 'coming-soon' ? '' : safeUrl(brand.url) }));
+    .map((brand) => ({ ...brand, link: brand.status === 'live' ? safeUrl(brand.url) : '' }));
   const values = data.values.items.slice(0, MAX_VALUES);
   const gateCount = Math.max(1, Math.ceil(values.length / 2));
 
