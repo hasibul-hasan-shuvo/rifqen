@@ -18,6 +18,21 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/site.css" />
+    <!-- Without JavaScript: hide the loader so the message below is visible. -->
+    <noscript
+      ><style>
+        #load,
+        #bar,
+        #chap,
+        #cur,
+        #ring2,
+        #story,
+        #hud,
+        #rail {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -65,7 +80,7 @@
       <section class="panel r card mlow" id="p-vision"></section>
       <section class="panel card mlow" id="p-qs"></section>
       <section class="panel c low card" id="p-values"></section>
-      <section class="panel c low end card" id="p-end"></section>
+      <section class="panel c low end card" id="p-end" data-lenis-prevent></section>
     </div>
 
     <main id="story" aria-label="Scroll story"></main>

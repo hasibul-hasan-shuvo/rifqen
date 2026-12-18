@@ -115,7 +115,7 @@ function brandsPanel(brandsSection, brands, closing = {}) {
       : '';
   return `
     ${kicker(brandsSection.kicker)}
-    <h2>${md(fillTemplate(brandsSection.title, count))}</h2>
+    <h2>${md(fillTemplate(brandsSection.title, count, names))}</h2>
     ${paragraph(body)}
     <div class="blinks">${brands.map(brandButton).join('')}</div>
     <div>
