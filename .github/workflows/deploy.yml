@@ -1,0 +1,53 @@
+name: Deploy site to GitHub Pages
+
+# Runs on every push to main, including the content syncs from the
+# rifqen-backend admin panel (they only change data/site.json).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; a newer push waits for the running one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # v6 or newer is needed: this repo uses SHA-256 Git objects.
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The site has no build step: copy only the files the site needs.
+      - name: Collect site files
+        run: |
+          mkdir -p _site/data
+          cp -r index.html assets brand previews _site/
+          touch _site/.nojekyll
+
+      # Checks site.json and writes only public content (no hidden brands,
+      # no links of brands that are not live). Fails on broken content.
+      - name: Check content and write the public copy
+        run: node scripts/write-public-json.mjs data/site.json _site/data/site.json
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
