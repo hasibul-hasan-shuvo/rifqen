@@ -911,6 +911,7 @@ a.bl:hover {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  pointer-events: auto; /* so the wheel scrolls it anywhere on the card (it is hidden until the end) */
 }
 @media (max-height: 500px) {
   #chap {
