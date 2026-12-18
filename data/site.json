@@ -64,10 +64,26 @@
     "title": "{Count} pillars hold up everything we build",
     "subtitle": "Walk through them.",
     "items": [
-      { "name": "Ihsan", "meaning": "Excellence", "description": "Do every job beautifully, as if Allah is watching." },
-      { "name": "Amanah", "meaning": "Trust", "description": "Every customer and every taka is a trust." },
-      { "name": "Adl", "meaning": "Fairness", "description": "Fair prices, fair pay, clear terms." },
-      { "name": "Rifq", "meaning": "Gentleness", "description": "Kind service that makes life easier." }
+      {
+        "name": "Ihsan",
+        "meaning": "Excellence",
+        "description": "Do every job beautifully, as if Allah is watching."
+      },
+      {
+        "name": "Amanah",
+        "meaning": "Trust",
+        "description": "Every customer and every taka is a trust."
+      },
+      {
+        "name": "Adl",
+        "meaning": "Fairness",
+        "description": "Fair prices, fair pay, clear terms."
+      },
+      {
+        "name": "Rifq",
+        "meaning": "Gentleness",
+        "description": "Kind service that makes life easier."
+      }
     ]
   },
   "brands": {
@@ -80,10 +96,10 @@
         "name": "Aromus Signature",
         "category": "Perfume",
         "description": "Signature fragrances to be worn with grace, honestly made.",
-        "color": "#F2C94C",
-        "shape": "octahedron",
-        "url": "",
-        "status": "coming-soon",
+        "color": "#E9BF45",
+        "shape": "sphere",
+        "url": "https://aromusbd.com/",
+        "status": "live",
         "visible": true
       },
       {
@@ -98,23 +114,23 @@
         "visible": true
       },
       {
-        "id": "rizq-lens",
-        "name": "Rizq Lens",
-        "category": "Money manager",
-        "description": "See your money clearly: income, spending and savings in one calm view.",
-        "color": "#22C55E",
-        "shape": "sphere",
-        "url": "",
-        "status": "coming-soon",
-        "visible": true
-      },
-      {
         "id": "rizq-path",
         "name": "Rizq Path",
         "category": "Financial roadmap",
         "description": "A step-by-step roadmap from debt-free to saving, investing halal and giving.",
         "color": "#F2C94C",
         "shape": "cone",
+        "url": "",
+        "status": "coming-soon",
+        "visible": true
+      },
+      {
+        "id": "rizq-lens",
+        "name": "Rizq Lens",
+        "category": "Money manager",
+        "description": "See your money clearly: income, spending and savings in one calm view.",
+        "color": "#22C55E",
+        "shape": "sphere",
         "url": "",
         "status": "coming-soon",
         "visible": true
