@@ -173,13 +173,14 @@ header .chip {
   text-shadow: 0 1px 14px rgba(10, 15, 28, 0.9);
 }
 .card {
-  background: rgba(9, 14, 27, 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 24px;
+  /* Hairline card: light glass, square corners, one gold line on top. */
+  background: linear-gradient(rgba(9, 14, 27, 0.62), rgba(9, 14, 27, 0.78));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(242, 201, 76, 0.7);
+  border-radius: 4px;
   padding: clamp(22px, 2.8vw, 38px);
-  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8);
 }
 .panel p {
   color: var(--body);
