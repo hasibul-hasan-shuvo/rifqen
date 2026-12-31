@@ -114,14 +114,14 @@
         "visible": true
       },
       {
-        "id": "rizq-path",
-        "name": "Rizq Path",
+        "id": "rizq-atlas",
+        "name": "Rizq Atlas",
         "category": "Financial roadmap",
         "description": "A step-by-step roadmap from debt-free to saving, investing halal and giving.",
         "color": "#F2C94C",
         "shape": "cone",
-        "url": "",
-        "status": "coming-soon",
+        "url": "https://rizqatlas.hasibulshuvo.com/",
+        "status": "live",
         "visible": true
       },
       {
